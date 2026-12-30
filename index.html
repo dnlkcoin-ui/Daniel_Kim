@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 스마트폰 화면 크기에 맞추기 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEALTH CITY 2099</title>
+  <!-- 디자인 파일 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. 첫 화면 -->
+  <main id="startScreen" class="screen city">
+    <div class="sky" aria-hidden="true">
+      <span class="car c1">🚗</span><span class="car c2">🚁</span>
+    </div>
+    <h1>HEALTH CITY<b>2099</b></h1>
+    <p class="lead">🤖 “미래도시의 건강을 지켜 주세요!”</p>
+    <div class="card">
+      <h2>게임 설명</h2>
+      <ul>
+        <li>🏃 캐릭터가 달리며 음식을 지나치면 먹어요</li>
+        <li>🍎🥦🥚🐟 건강 음식: +10점, 날씬해져요</li>
+        <li>🍔🥤🍟🍕 패스트푸드: 통통해지고 영양 알림</li>
+        <li>👟🚲🏀 운동: 운동 점수 +15, 날씬해져요</li>
+        <li>🚧🛸 장애물: 15점 감점</li>
+        <li>❓ 건강 퀴즈 3문제: 정답마다 +50</li>
+        <li>⌨️ 방향키 또는 👆 화면을 눌러 이동</li>
+        <li>⏰ 게임 시간: 5분</li>
+      </ul>
+    </div>
+    <button id="startBtn" class="big">게임 시작</button>
+    <div class="skyline" aria-hidden="true"></div>
+  </main>
+
+  <!-- 2. 캐릭터 선택 화면 -->
+  <section id="selectScreen" class="screen" hidden>
+    <h2 class="title">캐릭터를 골라 주세요</h2>
+    <div class="choices">
+      <button class="choice" data-char="boy"><span>👦</span>남자 캐릭터</button>
+      <button class="choice" data-char="girl"><span>👧</span>여자 캐릭터</button>
+    </div>
+  </section>
+
+  <!-- 3. 게임 화면 -->
+  <section id="gameScreen" class="screen" hidden>
+    <header class="hud">
+      <div>⏰ <b id="time">5:00</b></div>
+      <div>💚 건강 <b id="health">0</b></div>
+      <div>💪 운동 <b id="exercise">0</b></div>
+      <div>🧍 <b id="body">보통</b></div>
+    </header>
+    <div class="stage">
+      <canvas id="canvas" width="480" height="640" aria-label="게임 화면"></canvas>
+      <div id="message" role="status" hidden></div>
+    </div>
+    <div class="controls">
+      <button id="pauseBtn">⏸ 잠깐 멈춤</button>
+      <button id="quitBtn">🏁 그만하고 결과 보기</button>
+    </div>
+  </section>
+
+  <!-- 4. 퀴즈 / 멈춤 창 -->
+  <div id="popup" class="popup" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+      <h2 id="popTitle"></h2>
+      <p id="popText"></p>
+      <div id="popButtons"></div>
+    </div>
+  </div>
+
+  <!-- 5. 결과 화면 -->
+  <section id="resultScreen" class="screen" hidden>
+    <h2 class="title">건강 리포트</h2>
+    <div class="card center">
+      <div id="gradeIcon" class="grade-icon"></div>
+      <h3 id="grade"></h3>
+      <p>최종 점수 <b id="total"></b>점</p>
+      <ul id="report"></ul>
+      <p id="advice"></p>
+    </div>
+    <button id="retryBtn" class="big">다시 시작</button>
+  </section>
+
+  <!-- 동작 파일 연결 (화면 요소를 다 만든 뒤에 불러옵니다) -->
+  <script src="script.js"></script>
+</body>
+</html>
